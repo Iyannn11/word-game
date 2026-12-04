@@ -78,9 +78,13 @@ export function submitWord(state) {
   state.bestCombo = Math.max(state.bestCombo, combo);
   state.score += points;
   state.wordsFound.unshift({ word, points });
-  const goldenNote = goldenUsed ? ' Golden letter ×2!' : '';
   const comboNote = combo > 1 ? ` Combo ×${Math.min(combo, 3)}!` : '';
-  state.feedback = { kind: 'good', text: `${word} — +${points} points!${comboNote}${goldenNote}` };
+  if (goldenUsed) {
+    // GOLD RUSH: the golden tile doubles the whole word — say so, big.
+    state.feedback = { kind: 'gold', text: `★ GOLD RUSH ×2! — ${word} +${points} points!${comboNote}` };
+  } else {
+    state.feedback = { kind: 'good', text: `${word} — +${points} points!${comboNote}` };
+  }
   // Consume the used tiles, highest index first, then rain replacements in.
   const used = [...state.current].sort((a, b) => b - a);
   for (const i of used) state.rack.splice(i, 1);
