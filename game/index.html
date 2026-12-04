@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterfall — Anagram Avalanche</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <span class="brand-mark">▼</span>
+      <div>
+        <h1>LETTERFALL</h1>
+        <p class="tagline">Anagram Avalanche — spell fast, before the rack overflows!</p>
+      </div>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">SCORE</span>
+      <span id="score" class="hud-big">0</span>
+      <span id="combo" class="combo"></span>
+    </div>
+    <div class="hud-box timer-box">
+      <span class="hud-label">TIME LEFT</span>
+      <span id="timer-text" class="hud-big">1:30</span>
+      <div class="timer-bar"><div id="timer-fill"></div></div>
+    </div>
+  </header>
+
+  <main id="play-area">
+    <section class="board">
+      <div id="feedback" class="feedback idle">Spell a word, then press ENTER.</div>
+      <div id="word-box" class="word-box empty">— pick letters —</div>
+      <div class="word-actions">
+        <button id="submit-btn" type="button" class="btn primary">SUBMIT ✓ (Enter)</button>
+        <button id="clear-btn" type="button" class="btn">CLEAR</button>
+        <button id="howto-btn" type="button" class="btn ghost">HOW TO PLAY ?</button>
+      </div>
+      <p class="rack-hint"><span id="rack-count">7 / 10 letters</span> — click tiles or type the letters. <span class="gold-note">★ Gold letter = double points!</span></p>
+      <div id="rack" class="rack" aria-label="Letter rack"></div>
+      <p class="avalanche-note">⚠ Every 12 seconds a new letter drops in. A full rack overflows and costs you 5 seconds!</p>
+    </section>
+
+    <aside class="side">
+      <h2>WORDS FOUND</h2>
+      <p id="found-count" class="found-count">0 words found</p>
+      <ul id="found-list" class="found-list"></ul>
+      <div class="twist-card">
+        <h3>THE TWIST</h3>
+        <p>Letters keep <b>falling</b> into your rack. Spell words to clear them — but a rack that fills to 10 <b>overflows</b> and eats 5 seconds. Chain words for a combo, and always grab the <span class="gold-note">★ gold letter</span> for double points.</p>
+      </div>
+    </aside>
+  </main>
+
+  <section id="menu-screen" class="overlay">
+    <div class="panel">
+      <p class="panel-kicker">A WORD GAME IN 90 SECONDS</p>
+      <h2>LETTERFALL</h2>
+      <p class="panel-sub">Anagram Avalanche</p>
+      <ol class="rules">
+        <li><b>Spell words</b> from the letter rack — click tiles or type the letters, then press <b>ENTER</b>.</li>
+        <li>Words need <b>3+ letters</b> and must be real words. Longer words score more; rare letters score more.</li>
+        <li><b>Chain words</b> without a miss to build a combo — up to ×3 points.</li>
+        <li>The <b class="gold-note">★ gold letter</b> doubles the whole word. Use it!</li>
+        <li><b>Watch the rack:</b> a new letter drops in every 12 seconds. At 10 letters it <b>overflows</b> and costs 5 seconds.</li>
+        <li>You have <b>90 seconds</b>. Most points wins — how many words can you catch?</li>
+      </ol>
+      <div class="controls">
+        <span><b>CLICK / TYPE</b> pick letters</span>
+        <span><b>ENTER</b> submit word</span>
+        <span><b>BACKSPACE</b> undo letter</span>
+        <span><b>MOUSE</b> every button works</span>
+      </div>
+      <button id="play-btn" type="button" class="btn primary big">▶ START PLAYING</button>
+      <button id="close-howto-btn" type="button" class="btn ghost">Back to game</button>
+    </div>
+  </section>
+
+  <section id="end-screen" class="overlay hidden">
+    <div class="panel">
+      <p class="panel-kicker">TIME'S UP!</p>
+      <h2>ROUND OVER</h2>
+      <p class="panel-sub" id="final-verdict">Word wizard!</p>
+      <div class="final-score"><span id="final-score">0</span><span class="final-label">POINTS</span></div>
+      <dl class="final-stats">
+        <div><dt>Words found</dt><dd id="final-count">0</dd></div>
+        <div><dt>Longest word</dt><dd id="final-longest">—</dd></div>
+        <div><dt>Best word</dt><dd id="final-best">—</dd></div>
+        <div><dt>Best combo</dt><dd id="final-combo">×1</dd></div>
+      </dl>
+      <button id="again-btn" type="button" class="btn primary big">↻ PLAY AGAIN</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
